@@ -1,0 +1,78 @@
+# ─────────────────────────────────────────
+# WEB FRAMEWORK
+# ─────────────────────────────────────────
+fastapi==0.111.0          # Our API framework — async, fast, modern
+uvicorn==0.29.0           # ASGI server that runs FastAPI
+python-multipart==0.0.9   # Needed for file uploads (CSV feedback)
+
+# ─────────────────────────────────────────
+# SETTINGS & VALIDATION
+# ─────────────────────────────────────────
+pydantic==2.7.1           # Data validation — our schema layer
+pydantic-settings==2.2.1  # Loads .env into Python settings objects
+python-dotenv==1.0.1      # Reads .env file
+
+# ─────────────────────────────────────────
+# DATABASE
+# ─────────────────────────────────────────
+sqlalchemy==2.0.30        # ORM — talks to PostgreSQL in Python
+asyncpg==0.29.0           # Async PostgreSQL driver (fast, non-blocking)
+alembic==1.13.1           # Database migrations (schema versioning)
+
+# ─────────────────────────────────────────
+# CACHING
+# ─────────────────────────────────────────
+redis==5.0.4              # Redis client for Python
+hiredis==2.3.2            # C-based Redis parser — much faster
+
+# ─────────────────────────────────────────
+# ASYNC TASK QUEUE
+# ─────────────────────────────────────────
+celery==5.4.0             # Distributed task queue
+celery[redis]==5.4.0      # Celery using Redis as broker
+
+# ─────────────────────────────────────────
+# AI / ML
+# ─────────────────────────────────────────
+openai==1.30.1            # OpenAI API client
+langchain==0.2.1          # LLM orchestration framework
+ # Generate embeddings locally
+     # Hugging Face models
+            # PyTorch — required by transformers
+# NEW
+torch==2.6.0
+transformers==4.51.0
+sentence-transformers==3.4.1
+
+# ─────────────────────────────────────────
+# NLP UTILITIES
+# ─────────────────────────────────────────
+spacy==3.8.0              # NLP — language detection, entity extraction
+langdetect==1.0.9         # Fast language detection
+
+# ─────────────────────────────────────────
+# VECTOR DATABASE
+# ─────────────────────────────────────────
+chromadb==0.5.0           # Local vector database for embeddings
+
+# ─────────────────────────────────────────
+# OBSERVABILITY & LOGGING
+# ─────────────────────────────────────────
+structlog==24.1.0         # Structured JSON logging
+prometheus-client==0.20.0 # Metrics for Grafana/Prometheus
+
+# ─────────────────────────────────────────
+# UTILITIES
+# ─────────────────────────────────────────
+httpx==0.27.0             # Async HTTP client (for calling external APIs)
+python-jose==3.3.0        # JWT token handling
+passlib==1.7.4            # Password hashing
+#uuid==1.30                # UUID generation
+arrow==1.3.0              # Better datetime handling
+tenacity==8.3.0           # Retry logic for API calls
+
+
+
+groq==0.9.0 
+sentence-transformers==3.4.1 
+chromadb==0.5.0 

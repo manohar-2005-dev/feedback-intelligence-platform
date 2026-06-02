@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+crm/
+crm311/
+.env
+
+# Development
+.pytest_cache/
+.coverage
+tests/
+
+# Data (don't ship local DB)
+chroma_db/
+*.db
+
+# Git
+.git/
+.gitignore
+
+# Docs
+*.md
