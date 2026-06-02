@@ -91,6 +91,7 @@ class Settings(BaseSettings):
            url = self.database_url_override
            url = url.replace("postgres://", "postgresql+asyncpg://")
            url = url.replace("postgresql://", "postgresql+asyncpg://")
+           url = url.strip().strip("<>")
            return url
        return (
         f"postgresql+asyncpg://"
@@ -105,7 +106,9 @@ class Settings(BaseSettings):
     # Render provides REDIS_URL directly
     # Local dev uses individual redis_* fields
        if self.redis_url_override:
-           return self.redis_url_override
+           url = self.redis_url_override
+           url = url.strip().strip("<>")
+           return url
        return f"redis://{self.redis_host}:{self.redis_port}/{self.redis_db}"
 
     @computed_field
@@ -119,6 +122,22 @@ class Settings(BaseSettings):
             if settings.app_env == "production":
         """
         return self.app_env == "production"
+    @computed_field
+    @property
+    def celery_broker(self) -> str:
+        
+        if self.redis_url_override:
+            url = self.redis_url_override.strip().strip("<>")
+            return f"{url}/0"
+        return self.celery_broker_url
+
+    @computed_field
+    @property
+    def celery_backend(self) -> str:
+        if self.redis_url_override:
+            url = self.redis_url_override.strip().strip("<>")
+            return f"{url}/1"
+        return self.celery_result_backend
 
     class Config:
         """
