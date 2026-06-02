@@ -72,6 +72,9 @@ class Settings(BaseSettings):
     openai_api_key: Optional[str] = Field(default=None)
     groq_api_key:   Optional[str] = Field(default=None)
     groq_model: str = Field(default="llama-3.3-70b-versatile")  
+    # Render deployment — overrides individual fields
+    database_url_override: Optional[str] = Field(default=None, alias="DATABASE_URL")
+    redis_url_override:    Optional[str] = Field(default=None, alias="REDIS_URL")
 
     # ─────────────────────────────────────────
     # COMPUTED FIELDS
@@ -81,28 +84,29 @@ class Settings(BaseSettings):
     @computed_field
     @property
     def database_url(self) -> str:
-        """
-        Async PostgreSQL connection string.
-        Built automatically from individual postgres_* fields.
-
-        asyncpg driver is used because our FastAPI app is async.
-        Sync driver (psycopg2) would block the event loop — bad for performance.
-        """
-        return (
-            f"postgresql+asyncpg://"
-            f"{self.postgres_user}:{self.postgres_password}"
-            f"@{self.postgres_host}:{self.postgres_port}"
-            f"/{self.postgres_db}"
-        )
+    # Render provides DATABASE_URL directly
+    # Local dev uses individual postgres_* fields
+       if self.database_url_override:
+           
+           url = self.database_url_override
+           url = url.replace("postgres://", "postgresql+asyncpg://")
+           url = url.replace("postgresql://", "postgresql+asyncpg://")
+           return url
+       return (
+        f"postgresql+asyncpg://"
+        f"{self.postgres_user}:{self.postgres_password}"
+        f"@{self.postgres_host}:{self.postgres_port}"
+        f"/{self.postgres_db}"
+       )
 
     @computed_field
     @property
     def redis_url(self) -> str:
-        """
-        Redis connection string.
-        Built automatically from individual redis_* fields.
-        """
-        return f"redis://{self.redis_host}:{self.redis_port}/{self.redis_db}"
+    # Render provides REDIS_URL directly
+    # Local dev uses individual redis_* fields
+       if self.redis_url_override:
+           return self.redis_url_override
+       return f"redis://{self.redis_host}:{self.redis_port}/{self.redis_db}"
 
     @computed_field
     @property
